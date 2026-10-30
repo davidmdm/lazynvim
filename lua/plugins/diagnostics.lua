@@ -21,6 +21,26 @@ return {
           },
         },
       })
+
+      -- <leader>uv: swap tiny-inline-diagnostic for native virtual_lines (lsp_lines-style,
+      -- built into nvim 0.11+), shown only on the cursor line.
+      Snacks.toggle
+        .new({
+          name = "Diagnostic Virtual Lines",
+          get = function()
+            return not not vim.diagnostic.config().virtual_lines
+          end,
+          set = function(state)
+            if state then
+              require("tiny-inline-diagnostic").disable()
+              vim.diagnostic.config({ virtual_lines = { current_line = true } })
+            else
+              vim.diagnostic.config({ virtual_lines = false })
+              require("tiny-inline-diagnostic").enable()
+            end
+          end,
+        })
+        :map("<leader>uv")
     end,
   },
 }

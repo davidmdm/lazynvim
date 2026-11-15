@@ -56,13 +56,8 @@ return {
             },
           },
         },
-        -- TypeScript: `tsc` (TS 7 native, mason package `tsc`) is the only TS server.
-        -- mason-lspconfig auto-enables every installed package, so `tsgo` and `vtsls`
-        -- are pinned off here to keep a second client from attaching to the same
-        -- buffers and duplicating diagnostics.
-        tsc = {},
-        tsgo = false,
-        vtsls = false,
+        -- TypeScript: `tsc` / `vtsls` are enabled in lua/plugins/typescript.lua,
+        -- which picks exactly one per project (toggle with <leader>ct or :TsServer).
       },
     },
   },

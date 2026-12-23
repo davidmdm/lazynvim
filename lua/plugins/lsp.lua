@@ -3,6 +3,7 @@ return {
     "neovim/nvim-lspconfig",
     init = function()
       vim.lsp.enable("cue")
+      vim.lsp.enable("buf_ls")
     end,
     opts = {
       diagnostics = {
@@ -35,10 +36,13 @@ return {
           },
         },
         cue = {},
+        buf_ls = {},
+        -- Auto-enabled by mason-lspconfig for every yaml buffer; it doesn't
+        -- know our custom tags (!lock, !local, ...) and floods diagnostics.
+        azure_pipelines_ls = { enabled = false },
         yamlls = {
           settings = {
             yaml = {
-
               customTags = {
                 "!lock scalar",
                 "!lock sequence",

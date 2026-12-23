@@ -10,6 +10,7 @@ vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.autoread = true
 
 vim.g.lazyvim_picker = "snacks"
+vim.g.lazyvim_lua_lsp = "emmylua_ls"
 
 -- Root (<leader>ff, etc.) is the nearest ancestor of the current buffer containing a .git/ directory,
 -- falling back to the directory nvim was started in. LSP roots and other markers are ignored.

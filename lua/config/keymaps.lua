@@ -53,3 +53,14 @@ end
 
 vim.keymap.set("n", "<leader>fy", yank_path(":."), { desc = "yank relative file path" })
 vim.keymap.set("n", "<leader>fY", yank_path(":p"), { desc = "yank absolute file path" })
+
+-- -- Extend LazyVim's <Esc> (clear hlsearch + stop snippet) to also clear multicursors
+-- vim.keymap.set({ "i", "n", "s" }, "<Esc>", function()
+--   vim.cmd("noh")
+--   LazyVim.cmp.actions.snippet_stop()
+--   if vim.fn.mode() == "n" then
+--     local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+--     vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+--   end
+--   return "<Esc>"
+-- end, { expr = true, desc = "Escape and clear hlsearch/multicursors" })
